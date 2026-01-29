@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click Game with Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+    button {
+      font-size: 16px;
+      padding: 10px 20px;
+      margin: 5px;
+      cursor: pointer;
+    }
+    #score {
+      font-size: 24px;
+      margin: 15px;
+    }
+    .store {
+      margin-top: 30px;
+      border-top: 2px solid #ccc;
+      padding-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Click Game</h1>
+  <div id="score">Score: 0</div>
+  <div id="bonus">Bonus per click: 1</div>
+
+  <button onclick="clickButton()">Click me</button>
+
+  <div class="store">
+    <h2>🛒 Store</h2>
+    <p>Upgrade: +1 bonus per click</p>
+    <p>Cost: <span id="cost">10</span> points</p>
+    <button onclick="buyBonus()">Buy Bonus</button>
+  </div>
+
+  <script>
+    let score = 0;
+    let bonus = 1;
+    let cost = 10;
+
+    function clickButton() {
+      score += bonus;
+      updateUI();
+    }
+
+    function buyBonus() {
+      if (score >= cost) {
+        score -= cost;
+        bonus += 1;
+        cost = Math.floor(cost * 1.5); 
+        updateUI();
+      } else {
+        alert("Not enough points!");
+      }
+    }
+
+    function updateUI() {
+      document.getElementById("score").textContent = "Score: " + score;
+      document.getElementById("bonus").textContent = "Bonus per click: " + bonus;
+      document.getElementById("cost").textContent = cost;
+    }
+  </script>
+
+</body>
+</html>
